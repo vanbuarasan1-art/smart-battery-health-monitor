@@ -1,0 +1,25 @@
+alerts:
+  model_version: "v0.1.0"
+  soh:
+    watch_below_pct: 85.0
+    warning_below_pct: 80.0
+    critical_below_pct: 70.0
+    hysteresis_pct: 1.5
+    persistence_cycles: 2
+  drift:
+    single_source_severity: watch
+    dual_source_severity: warning
+  thermal:
+    hysteresis_c: 0.8
+  fusion:
+    # Two independent Watch modalities escalate to Warning
+    dual_watch_escalates_to_warning: true
+    # Sample-level persistence to escalate & cooldown hysteresis to de-escalate
+    escalate_min_samples: 2
+    deescalate_cooldown_s: 120.0
+    deescalate_min_samples: 5
+  confidence:
+    wide_soh_width_pct: 12.0
+    wide_soh_penalty: 0.15
+    missing_ambient_multiplier: 0.65
+    unavailable_modality_penalty: 0.20

@@ -1,0 +1,21 @@
+cycle_features:
+  step_type: charge
+  min_charge_samples: 50
+  min_valid_fraction: 0.90
+  cc_current_min_a: 1.2
+  cv_voltage_min_v: 4.18
+  cv_end_current_a: 0.05
+  early_cc_window_s: 900.0
+  partial_voltage_window_v: [3.90, 4.16]
+  ic_voltage_range_v: [3.90, 4.16]
+  ic_dv_v: 0.01
+  ic_savgol_window: 7
+  ic_savgol_polyorder: 2
+  ir_min_delta_i_a: 0.5
+
+streaming_features:
+  ema_taus_s: [60.0, 300.0, 900.0, 1800.0]
+  gap_reset_threshold_s: 30.0
+  nominal_v_ref: 4.2
+  residual_ema_tau_s: 30.0
+  ror_window_s: 60.0

@@ -1,0 +1,56 @@
+project:
+  name: battery-early-warning-pipeline
+  version: "0.1.0"
+  advisory_only: true
+
+paths:
+  raw_dir: data/raw/nasa_pcoe
+  processed_dir: data/processed
+  reports_dir: docs
+  plots_dir: docs/plots
+
+schema:
+  columns:
+    - cell_id
+    - cycle
+    - time_s
+    - voltage_v
+    - current_a
+    - surface_temp_c
+    - ambient_temp_c
+    - step_type
+  valid_step_types:
+    - charge
+    - discharge
+    - rest
+    - impedance
+
+nasa_pcoe:
+  rated_capacity_ah: 2.0
+  # Only time-series operational cycles (charge/discharge) are emitted into the sample stream;
+  # impedance (EIS) sweeps are summarized/skipped in the time-series stream.
+  include_step_types:
+    - charge
+    - discharge
+
+validation:
+  # Physical sensor plausibility limits (broader than BMS protection limits)
+  voltage_range_v: [1.5, 4.5]
+  current_range_a: [-10.0, 10.0]
+  surface_temp_range_c: [-20.0, 100.0]
+  ambient_temp_range_c: [-20.0, 80.0]
+  # Number of consecutive identical readings to flag as stuck sensor
+  stuck_min_samples:
+    voltage_v: 15
+    current_a: 15
+    surface_temp_c: 20
+  # Ignore CV voltage plateau when checking stuck voltage (|I| shrinking while V ~ V_max)
+  cv_voltage_threshold_v: 4.18
+  cv_current_abs_max_a: 1.55
+  # Flag unusually large timestamp jumps within a single cycle step
+  max_dt_gap_s: 60.0
+
+baseline_bms:
+  voltage_min_v: 2.5
+  voltage_max_v: 4.25
+  surface_temp_max_c: 60.0

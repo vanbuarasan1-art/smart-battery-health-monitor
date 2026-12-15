@@ -1,0 +1,75 @@
+soh:
+  target_col: soh_pct
+  mae_target_pct: 2.0
+  conformal_alpha: 0.10
+  ridge:
+    alphas: [0.01, 0.1, 1.0, 10.0, 50.0, 100.0]
+  lightgbm:
+    n_estimators: 120
+    learning_rate: 0.05
+    max_depth: 3
+    num_leaves: 7
+    min_child_samples: 10
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    random_state: 42
+    quantile_low: 0.05
+    quantile_high: 0.95
+
+drift:
+  baseline_n_cycles: 12
+  ambient_bucket_c: 5.0
+  min_relative_scale_floor: 0.02
+  monitored_features:
+    ic_peak_height: decrease
+    ic_area_partial: decrease
+    partial_v_window_duration_s: decrease
+    cc_duration_s: decrease
+    cc_cv_ratio: decrease
+  self_cusum:
+    slack_k: 1.5
+    threshold_h: 8.0
+    min_instant_z: 1.5
+    persistence_cycles: 3
+  peer:
+    cycle_window: 5
+    min_peers: 2
+    z_threshold: 2.5
+    min_delta_diff: 0.03
+    persistence_cycles: 3
+
+thermal:
+  healthy_max_cycle: 25
+  healthy_min_soh_pct: 88.0
+  ridge_alpha: 10.0
+  fallback_ambient_c: 24.0
+  confidence_with_ambient: 1.0
+  confidence_missing_ambient: 0.5
+  watch_residual_c: 4.0
+  warning_residual_c: 6.0
+  warning_joint_residual_c: 5.4
+  warning_ror_c_per_min: 0.40
+  critical_residual_c: 9.0
+  critical_joint_residual_c: 7.5
+  critical_ror_c_per_min: 0.65
+  persistence_s: 120.0
+  min_persistence_samples: 5
+
+fault_injection:
+  thermal_capacitance_j_per_k: 45.0
+  cooling_time_constant_s: 900.0
+  ramp_duration_s: 1800.0
+  added_heating_w:
+    small: 1.0
+    medium: 2.0
+    large: 3.5
+  raised_resistance_ohm:
+    small: 0.25
+    medium: 0.55
+    large: 0.90
+  reduced_cooling_frac:
+    small: 0.55
+    medium: 0.72
+    large: 0.85
